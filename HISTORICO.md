@@ -2,6 +2,11 @@
 
 Mais recente primeiro. PATCH a cada envio ao GitHub; MAJOR/MINOR só quando pedido.
 
+## 0.1.19 — 2026-12-10
+
+- Natal: gorro de Papai Noel sobre o "o" do logo grande do topo da página inicial (componente `GorroNatal` no `HeroSection`, para tirar depois das festas).
+- `npm run dev` sobe sempre na porta 3060 (porta fixa da homepage).
+
 ## 0.1.18 — 2026-11-30
 
 - Suporte e leads no novo endereço do CRM: widget, link de suporte e envio do "Agendar Apresentação" passam de sol.bmsoft.com.br para sol.bm.inf.br.

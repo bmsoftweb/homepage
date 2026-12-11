@@ -10,6 +10,22 @@ import { ArrowRight, Cloud, Cpu, Database, FileText, Folder, Laptop, Server, Shi
 import heroImg from '../src/assets/images/hero_notebook_pexels_5496464.jpg';
 import logo from '../src/assets/images/bmsoft_logo.png';
 
+// Gorro de Natal sobre o "o" do logo do hero (tirar depois das festas)
+function GorroNatal() {
+  return (
+    <svg
+      viewBox="0 0 120 100"
+      aria-hidden="true"
+      className="absolute -top-6 md:-top-8 left-[74%] -translate-x-1/2 w-14 md:w-20 rotate-[10deg] drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)] pointer-events-none"
+    >
+      <path d="M18 76 Q 36 12 88 12 Q 114 14 108 54 Q 98 34 86 40 Q 94 58 102 76 Z" fill="#dc2626" />
+      <path d="M86 40 Q 94 58 102 76 L 84 76 Q 80 56 86 40 Z" fill="#991b1b" opacity="0.55" />
+      <circle cx="108" cy="56" r="10" fill="#f8fafc" />
+      <rect x="8" y="70" width="104" height="22" rx="11" fill="#f8fafc" />
+    </svg>
+  );
+}
+
 // Ícones "holográficos" sobre a foto, posições em % do quadro
 const iconesEsquerda = [Laptop, ShieldCheck, Cloud, Database, Server];
 const yEsquerda = [20, 35, 50, 65, 80];
@@ -36,7 +52,10 @@ export default function HeroSection({ onScrollToSimulator, onScrollToApps }: Her
         transition={{ duration: 0.8 }}
         className="flex justify-start -mt-10 md:-mt-16 mb-14"
       >
-        <Image src={logo} alt="BMsoft Sistemas" className="h-16 md:h-24 w-auto drop-shadow-[0_0_24px_rgba(56,189,248,0.35)]" priority />
+        <span className="relative inline-block">
+          <Image src={logo} alt="BMsoft Sistemas" className="h-16 md:h-24 w-auto drop-shadow-[0_0_24px_rgba(56,189,248,0.35)]" priority />
+          <GorroNatal />
+        </span>
       </motion.div>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 space-y-6">
