@@ -26,6 +26,33 @@ function GorroNatal() {
   );
 }
 
+// Bolinhas de Natal caindo do topo: [esquerda %, tamanho px, duração s, atraso s, cor] fixos para não variar entre servidor e navegador
+const BOLINHAS: [number, number, number, number, string][] = [
+  [4, 22, 11, 0, '#dc2626'], [13, 16, 14, 3, '#eab308'], [22, 26, 12, 6, '#16a34a'],
+  [31, 18, 15, 1.5, '#2563eb'], [40, 24, 13, 8, '#dc2626'], [49, 16, 16, 4, '#eab308'],
+  [58, 28, 12, 2, '#dc2626'], [67, 18, 14, 7, '#16a34a'], [76, 22, 11, 5, '#eab308'],
+  [85, 16, 15, 0.5, '#2563eb'], [94, 24, 13, 9, '#dc2626'],
+];
+
+function BolinhasNatal() {
+  return (
+    <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+      {BOLINHAS.map(([esq, tam, dur, atraso, cor], i) => (
+        <svg
+          key={i}
+          viewBox="0 0 20 24"
+          className="bolinha-natal opacity-80"
+          style={{ left: `${esq}%`, width: tam, animationDuration: `${dur}s`, animationDelay: `${atraso}s`, transform: 'translateY(-15vh)' }}
+        >
+          <rect x="7.5" y="0" width="5" height="4" rx="1" fill="#cbd5e1" />
+          <circle cx="10" cy="14" r="9.5" fill={cor} />
+          <circle cx="7" cy="10.5" r="3" fill="#fff" opacity="0.45" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 // Ícones "holográficos" sobre a foto, posições em % do quadro
 const iconesEsquerda = [Laptop, ShieldCheck, Cloud, Database, Server];
 const yEsquerda = [20, 35, 50, 65, 80];
@@ -44,7 +71,8 @@ export default function HeroSection({ onScrollToSimulator, onScrollToApps }: Her
       {/* Futuristic Grid Background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(30,58,138,0.2),transparent_45%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.1)_1px,transparent_1px)] bg-[size:32px_32px]" />
-      
+      <BolinhasNatal />
+
       <div className="max-w-7xl mx-auto w-full relative z-10">
       <motion.div
         initial={{ opacity: 0, y: -10 }}

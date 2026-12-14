@@ -23,3 +23,17 @@ html {
     cursor: not-allowed;
   }
 }
+
+/* Natal: bolinhas caindo do topo do hero (tirar depois das festas) */
+@keyframes bolinha-cair {
+  from { transform: translateY(-15vh) rotate(-20deg); }
+  to { transform: translateY(105vh) rotate(20deg); }
+}
+.bolinha-natal {
+  position: absolute;
+  top: 0;
+  animation: bolinha-cair linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bolinha-natal { display: none; }
+}

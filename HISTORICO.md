@@ -2,6 +2,10 @@
 
 Mais recente primeiro. PATCH a cada envio ao GitHub; MAJOR/MINOR só quando pedido.
 
+## 0.1.20 — 2026-12-14
+
+- Natal: bolinhas coloridas caindo do topo da página inicial, por trás dos textos (componente `BolinhasNatal` no `HeroSection` e animação `bolinha-cair` no `globals.css`, para tirar depois das festas). Não aparecem para quem desligou as animações no sistema.
+
 ## 0.1.19 — 2026-12-10
 
 - Natal: gorro de Papai Noel sobre o "o" do logo grande do topo da página inicial (componente `GorroNatal` no `HeroSection`, para tirar depois das festas).
