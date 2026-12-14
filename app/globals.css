@@ -24,16 +24,44 @@ html {
   }
 }
 
-/* Natal: bolinhas caindo do topo do hero (tirar depois das festas) */
-@keyframes bolinha-cair {
-  from { transform: translateY(-15vh) rotate(-20deg); }
-  to { transform: translateY(105vh) rotate(20deg); }
+/* Natal: bolinhas penduradas no topo do hero, balançando no fio (tirar depois das festas) */
+@keyframes bolinha-balancar {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
 }
 .bolinha-natal {
   position: absolute;
   top: 0;
-  animation: bolinha-cair linear infinite;
+  transform-origin: top center;
+  animation: bolinha-balancar ease-in-out infinite alternate;
+}
+
+/* Papai Noel atravessa o hero da esquerda para a direita a cada 30 s */
+@keyframes papai-noel-voar {
+  0% { transform: translateX(-320px); opacity: 0; }
+  5% { opacity: 1; }
+  55% { opacity: 1; }
+  60%, 100% { transform: translateX(calc(100vw + 40px)); opacity: 0; }
+}
+@keyframes papai-noel-balancar {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-14px) rotate(2deg); }
+}
+.papai-noel {
+  position: absolute;
+  left: 0;
+  animation: papai-noel-voar 30s linear 2s both; /* both: no fim fica escondido até remontar, sem piscar no canto */
+}
+.papai-noel-balanco { animation: papai-noel-balancar 1.6s ease-in-out infinite alternate; }
+/* Clicou no trenó: ele pega velocidade e sai pela direita, subindo um pouco */
+@keyframes papai-noel-arrancar {
+  to { transform: translateX(110vw) translateY(-60px) rotate(-8deg); }
+}
+.papai-noel-arrancando {
+  position: absolute;
+  animation: papai-noel-arrancar 1.6s cubic-bezier(0.7, 0, 1, 1) forwards;
 }
 @media (prefers-reduced-motion: reduce) {
-  .bolinha-natal { display: none; }
+  .papai-noel, .papai-noel-arrancando { display: none; }
+  .bolinha-natal { animation: none; }
 }

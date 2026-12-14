@@ -9,6 +9,8 @@ import { ArrowRight, Cloud, Cpu, Database, FileText, Folder, Laptop, Server, Shi
 // Foto: Pexels (licença livre), https://www.pexels.com/photo/5496464/
 import heroImg from '../src/assets/images/hero_notebook_pexels_5496464.jpg';
 import logo from '../src/assets/images/bmsoft_logo.png';
+// Trenó: Pixabay (Content License, uso comercial livre), https://pixabay.com/illustrations/santa-and-reindeer-3d-santa-sleigh-10010088/
+import trenoImg from '../src/assets/images/natal_treno_pixabay_10010088.png';
 
 // Gorro de Natal sobre o "o" do logo do hero (tirar depois das festas)
 function GorroNatal() {
@@ -26,30 +28,118 @@ function GorroNatal() {
   );
 }
 
-// Bolinhas de Natal caindo do topo: [esquerda %, tamanho px, duração s, atraso s, cor] fixos para não variar entre servidor e navegador
-const BOLINHAS: [number, number, number, number, string][] = [
-  [4, 22, 11, 0, '#dc2626'], [13, 16, 14, 3, '#eab308'], [22, 26, 12, 6, '#16a34a'],
-  [31, 18, 15, 1.5, '#2563eb'], [40, 24, 13, 8, '#dc2626'], [49, 16, 16, 4, '#eab308'],
-  [58, 28, 12, 2, '#dc2626'], [67, 18, 14, 7, '#16a34a'], [76, 22, 11, 5, '#eab308'],
-  [85, 16, 15, 0.5, '#2563eb'], [94, 24, 13, 9, '#dc2626'],
+// Bolinhas de Natal penduradas no topo, balançando: [esquerda %, fio px, tamanho px, listrada, duração s]
+// Fixas (sem sorteio) para não variar entre servidor e navegador; do lado do logo e do título os fios são curtos
+const BOLINHAS: [number, number, number, boolean, number][] = [
+  [37, 90, 32, false, 3.2], [43, 140, 44, true, 3.8], [50, 80, 30, false, 2.9], [56, 120, 40, false, 3.5],
+  [63, 180, 46, true, 4], [69, 100, 34, false, 3], [75, 230, 50, false, 3.6], [82, 130, 40, true, 3.3],
+  [88, 260, 38, false, 4.2], [95, 150, 46, false, 3.4],
 ];
 
 function BolinhasNatal() {
   return (
     <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-      {BOLINHAS.map(([esq, tam, dur, atraso, cor], i) => (
-        <svg
+      <svg width="0" height="0" className="absolute">
+        <defs>
+          <radialGradient id="bola-vermelha" cx="0.35" cy="0.35" r="0.75">
+            <stop offset="0" stopColor="#f87171" />
+            <stop offset="0.55" stopColor="#dc2626" />
+            <stop offset="1" stopColor="#7f1d1d" />
+          </radialGradient>
+          <linearGradient id="bola-tampa" x1="0" x2="1">
+            <stop offset="0" stopColor="#a16207" />
+            <stop offset="0.5" stopColor="#fde68a" />
+            <stop offset="1" stopColor="#a16207" />
+          </linearGradient>
+          <clipPath id="bola-recorte">
+            <circle cx="20" cy="29" r="18" />
+          </clipPath>
+        </defs>
+      </svg>
+      {BOLINHAS.map(([esq, fio, tam, listrada, dur], i) => (
+        <div
           key={i}
-          viewBox="0 0 20 24"
-          className="bolinha-natal opacity-80"
-          style={{ left: `${esq}%`, width: tam, animationDuration: `${dur}s`, animationDelay: `${atraso}s`, transform: 'translateY(-15vh)' }}
+          className="bolinha-natal flex flex-col items-center"
+          style={{ left: `${esq}%`, width: tam, marginLeft: -tam / 2, animationDuration: `${dur}s`, animationDelay: `${-i * 0.7}s` }}
         >
-          <rect x="7.5" y="0" width="5" height="4" rx="1" fill="#cbd5e1" />
-          <circle cx="10" cy="14" r="9.5" fill={cor} />
-          <circle cx="7" cy="10.5" r="3" fill="#fff" opacity="0.45" />
-        </svg>
+          <div className="w-px bg-amber-100/40" style={{ height: fio }} />
+          <svg viewBox="0 0 40 48" width={tam} className="drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]">
+            <circle cx="20" cy="3" r="2.3" fill="none" stroke="#fde68a" strokeWidth="1.2" />
+            <rect x="14" y="5" width="12" height="6" rx="1.2" fill="url(#bola-tampa)" />
+            <circle cx="20" cy="29" r="18" fill="url(#bola-vermelha)" />
+            {listrada && (
+              <g clipPath="url(#bola-recorte)" fill="#f8fafc" opacity="0.9">
+                <path d="M0 20 L40 8 L40 13 L0 25 Z M0 31 L40 19 L40 24 L0 36 Z M0 42 L40 30 L40 35 L0 47 Z" />
+              </g>
+            )}
+            <ellipse cx="13" cy="21" rx="4.5" ry="3" fill="#fff" opacity="0.35" transform="rotate(-35 13 21)" />
+          </svg>
+        </div>
       ))}
     </div>
+  );
+}
+
+const alturaAleatoria = () => 6 + Math.random() * 50; // % do hero
+
+// "Ho ho ho, Merry Christmas" (Pixabay, dragon-studio 439603); só toca depois do clique, que é quando o navegador deixa tocar som
+function gritar() {
+  new Audio('/sons/ho-ho-ho.mp3').play().catch(() => {
+    // navegador bloqueou o som: segue só a animação
+  });
+}
+
+// Papai Noel no trenó atravessando o hero, cada vez numa altura; clicou, o trenó dispara para a direita (tirar depois das festas)
+function PapaiNoel() {
+  const [volta, setVolta] = React.useState(0);
+  const [topo, setTopo] = React.useState(16);
+  const [arrancada, setArrancada] = React.useState<{ x: number; y: number; w: number } | null>(null);
+  const treno = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => setTopo(alturaAleatoria()), []);
+
+  const acelerar = () => {
+    const el = treno.current;
+    if (!el || arrancada) return;
+    const r = el.getBoundingClientRect();
+    const pai = el.parentElement!.getBoundingClientRect();
+    setArrancada({ x: r.left - pai.left, y: r.top - pai.top, w: r.width });
+    gritar();
+  };
+
+  const proximaVolta = () => {
+    setArrancada(null);
+    setTopo(alturaAleatoria());
+    setVolta(v => v + 1);
+  };
+
+  const imagem = <Image src={trenoImg} alt="" className="w-full h-auto" draggable={false} />;
+
+  return (
+    <>
+      <div
+        key={volta}
+        ref={treno}
+        aria-hidden="true"
+        onClick={acelerar}
+        onAnimationEnd={e => e.animationName === 'papai-noel-voar' && proximaVolta()}
+        className={`papai-noel z-20 w-56 md:w-72 cursor-pointer drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)] ${arrancada ? 'invisible' : ''}`}
+        style={{ top: `${topo}%` }}
+      >
+        <div className="papai-noel-balanco">{imagem}</div>
+      </div>
+      {arrancada && (
+        <div
+          key={`arrancada-${volta}`}
+          aria-hidden="true"
+          className="papai-noel-arrancando z-20 pointer-events-none drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]"
+          style={{ left: arrancada.x, top: arrancada.y, width: arrancada.w }}
+          onAnimationEnd={e => e.animationName === 'papai-noel-arrancar' && proximaVolta()}
+        >
+          {imagem}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -72,6 +162,7 @@ export default function HeroSection({ onScrollToSimulator, onScrollToApps }: Her
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(30,58,138,0.2),transparent_45%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.1)_1px,transparent_1px)] bg-[size:32px_32px]" />
       <BolinhasNatal />
+      <PapaiNoel />
 
       <div className="max-w-7xl mx-auto w-full relative z-10">
       <motion.div

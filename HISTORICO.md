@@ -2,6 +2,12 @@
 
 Mais recente primeiro. PATCH a cada envio ao GitHub; MAJOR/MINOR só quando pedido.
 
+## 0.1.21 — 2026-12-14
+
+- Natal: as bolinhas agora ficam penduradas em fios no topo da página inicial, balançando (lisas e listradas), em vez de cair.
+- Natal: Papai Noel no trenó com renas (imagem do Pixabay, `src/assets/images/natal_treno_pixabay_10010088.png`) atravessa o topo da esquerda para a direita a cada 30 s, cada vez numa altura sorteada. Clicando no trenó, ele arranca para a direita tocando "Ho ho ho, Merry Christmas" (`public/sons/ho-ho-ho.mp3`).
+- Tudo no `HeroSection` (`BolinhasNatal`, `PapaiNoel`) e no `globals.css`, para tirar depois das festas; nada se mexe para quem desligou as animações no sistema.
+
 ## 0.1.20 — 2026-12-14
 
 - Natal: bolinhas coloridas caindo do topo da página inicial, por trás dos textos (componente `BolinhasNatal` no `HeroSection` e animação `bolinha-cair` no `globals.css`, para tirar depois das festas). Não aparecem para quem desligou as animações no sistema.
