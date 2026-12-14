@@ -9,8 +9,8 @@ import { ArrowRight, Cloud, Cpu, Database, FileText, Folder, Laptop, Server, Shi
 // Foto: Pexels (licença livre), https://www.pexels.com/photo/5496464/
 import heroImg from '../src/assets/images/hero_notebook_pexels_5496464.jpg';
 import logo from '../src/assets/images/bmsoft_logo.png';
-// Trenó: Pixabay (Content License, uso comercial livre), https://pixabay.com/illustrations/santa-and-reindeer-3d-santa-sleigh-10010088/
-import trenoImg from '../src/assets/images/natal_treno_pixabay_10010088.png';
+// Trenó: GIF de https://www.imagensanimadas.com/img-treno-papai-noel-imagem-animada-0011-136480.htm
+import trenoImg from '../src/assets/images/natal_treno_imagensanimadas_0011.gif';
 
 // Gorro de Natal sobre o "o" do logo do hero (tirar depois das festas)
 function GorroNatal() {
@@ -113,7 +113,7 @@ function PapaiNoel() {
     setVolta(v => v + 1);
   };
 
-  const imagem = <Image src={trenoImg} alt="" className="w-full h-auto" draggable={false} />;
+  const imagem = <Image src={trenoImg} alt="" unoptimized className="w-full h-auto -scale-x-100" draggable={false} />;
 
   return (
     <>

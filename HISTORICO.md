@@ -2,6 +2,10 @@
 
 Mais recente primeiro. PATCH a cada envio ao GitHub; MAJOR/MINOR só quando pedido.
 
+## 0.1.22 — 2026-12-14
+
+- Natal: o trenó do Papai Noel agora é um GIF animado (Papai Noel acenando e renas galopando, de imagensanimadas.com, `src/assets/images/natal_treno_imagensanimadas_0011.gif`), espelhado para voar da esquerda para a direita, no lugar da imagem fixa do Pixabay.
+
 ## 0.1.21 — 2026-12-14
 
 - Natal: as bolinhas agora ficam penduradas em fios no topo da página inicial, balançando (lisas e listradas), em vez de cair.
