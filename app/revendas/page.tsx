@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 /** Atalhos das revendas (link "Área das Revendas" do menu) */
 const LINKS = [
-  { titulo: 'Interativo', href: 'http://bmsoft.ddns.net:7579/', icone: MonitorSmartphone },
+  { titulo: 'Interativo', href: 'http://bmsoft.ddns.net:8090', icone: MonitorSmartphone },
   { titulo: 'Mantis', href: 'http://bmsoft.ddns.net:8088/mantis/login_page.php', icone: Bug },
   { titulo: 'Fórum', href: 'http://bmsoft.ddns.net:8088/forum/', icone: MessagesSquare },
   { titulo: 'Suporte', href: 'https://help.bmsoft.com.br', icone: LifeBuoy },
