@@ -10,6 +10,7 @@ import AISimulator from '../components/AISimulator';
 import TestimonialsSection from '../components/TestimonialsSection';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
+import AvisoGolpe from '../components/AvisoGolpe';
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState('inicio');
@@ -75,6 +76,8 @@ export default function Home() {
 
       {/* Trustful clean footer */}
       <Footer />
+
+      <AvisoGolpe />
     </div>
   );
 }

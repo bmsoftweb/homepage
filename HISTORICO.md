@@ -2,6 +2,10 @@
 
 Mais recente primeiro. PATCH a cada envio ao GitHub; MAJOR/MINOR só quando pedido.
 
+## 0.1.24 — 2026-12-17
+
+- Homepage: aviso vermelho ao abrir o site alertando que empresas se passam pela BMsoft cobrando boletos de supostas pendências financeiras; só a BMsoft, pelo seu canal de atendimento, faz cobrança. Mostra telefone, WhatsApp e financeiro@bmsoft.com.br. Aparece uma vez por sessão do navegador. (componente `AvisoGolpe`).
+
 ## 0.1.23 — 2026-12-16
 
 - Área das Revendas: o card "Interativo" agora abre http://bmsoft.ddns.net:8090 (antes, porta 7579).
